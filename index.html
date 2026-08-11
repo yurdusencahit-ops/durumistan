@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dürümistan - Online Menü</title>
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body, html {
+height: 100%;
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+scroll-behavior: smooth;
+}
+
+/* --- Arka Plan Görsel Slayt Gösterisi --- */
+.bg-slideshow {
+position: fixed;
+width: 100%;
+height: 100%;
+top: 0;
+left: 0;
+z-index: -1;
+}
+
+.slide {
+position: absolute;
+width: 100%;
+height: 100%;
+background-size: cover;
+background-position: center;
+opacity: 0;
+transition: opacity 1.5s ease-in-out;
+}
+
+.slide.active {
+opacity: 1;
+}
+
+.overlay {
+position: fixed;
+width: 100%;
+height: 100%;
+top: 0;
+left: 0;
+background-color: rgba(0, 0, 0, 0.65);
+z-index: -1;
+}
+
+.main-container {
+max-width: 800px;
+margin: 0 auto;
+padding: 20px;
+color: white;
+}
+
+header {
+text-align: center;
+padding: 30px 20px;
+border-bottom: 2px solid #b33939;
+margin-bottom: 30px;
+background: rgba(0, 0, 0, 0.5);
+border-radius: 15px;
+}
+
+.logo {
+font-size: 3em;
+font-weight: bold;
+color: #f7b731;
+text-transform: uppercase;
+letter-spacing: 2px;
+margin-bottom: 15px;
+}
+
+.header-image {
+width: 100%;
+max-width: 500px;
+height: auto;
+border-radius: 10px;
+border: 3px solid #f7b731;
+margin: 15px auto;
+display: block;
+}
+
+.phone-box {
+display: inline-block;
+background: #b33939;
+color: white;
+padding: 12px 25px;
+font-size: 1.4em;
+font-weight: bold;
+border-radius: 10px;
+margin-top: 15px;
+text-decoration: none;
+transition: background 0.3s;
+}
+
+.phone-box:hover {
+background: #c0392b;
+}
+
+.menu-section {
+background: rgba(255, 255, 255, 0.95);
+border-radius: 15px;
+padding: 40px;
+color: #2c3e50;
+box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+margin-bottom: 50px;
+}
+
+.menu-title {
+text-align: center;
+font-size: 2.5em;
+color: #b33939;
+margin-bottom: 30px;
+text-transform: uppercase;
+}
+
+.menu-item {
+display: flex;
+justify-content: space-between;
+padding: 12px 0;
+border-bottom: 1px solid #ddd;
+}
+
+.menu-item:last-child {
+border-bottom: none;
+}
+
+.item-name {
+font-size: 1.1em;
+font-weight: 600;
+}
+
+.item-price {
+font-size: 1.1em;
+font-weight: bold;
+color: #b33939;
+}
+
+footer {
+text-align: center;
+padding: 20px;
+background: rgba(0, 0, 0, 0.8);
+color: #bdc3c7;
+font-size: 0.9em;
+}
+
+@media (max-width: 600px) {
+.logo { font-size: 2.2em; }
+.main-container { padding: 10px; }
+.menu-section { padding: 20px; }
+.menu-title { font-size: 2em; }
+.phone-box { font-size: 1.2em; padding: 10px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Arka Plan Slayt Gösterisi (Tüm yeni mekan fotoðraflarý eklenmiþtir) -->
+<div class="bg-slideshow">
+<div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=1000');"></div>
+<div class="slide" style="background-image: url('https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1000');"></div>
+<div class="slide" style="background-image: url('https://images.unsplash.com/photo-1552566626-52f8b828add9?q=80&w=1000');"></div>
+<div class="slide" style="background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1000');"></div>
+<div class="slide" style="background-image: url('https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1000');"></div>
+</div>
+<div class="overlay"></div>
+
+<div class="main-container">
+
+<header>
+<div class="logo">Dürümistan</div>
+<!-- Ana Tabela Görseli -->
+<img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=1000" alt="Dürümistan Tabela" class="header-image">
+<br>
+<a href="tel:05521180477" class="phone-box">?? 0552 118 04 77</a>
+</header>
+
+<section class="menu-section">
+<h2 class="menu-title">Menü</h2>
+
+<div class="menu-item"><span class="item-name">Adana kebap dürüm</span><span class="item-price">300 TL</span></div>
+<div class="menu-item"><span class="item-name">Urfa kebap dürüm</span><span class="item-price">300 TL</span></div>
+<div class="menu-item"><span class="item-name">Adana porsiyon</span><span class="item-price">500 TL</span></div>
+<div class="menu-item"><span class="item-name">Urfa porsiyon</span><span class="item-price">500 TL</span></div>
+<div class="menu-item"><span class="item-name">Tavuk dürüm</span><span class="item-price">260 TL</span></div>
+<div class="menu-item"><span class="item-name">Tavuk porsiyon</span><span class="item-price">360 TL</span></div>
+<div class="menu-item"><span class="item-name">Ciðer dürüm</span><span class="item-price">300 TL</span></div>
+<div class="menu-item"><span class="item-name">Ciðer porsiyon</span><span class="item-price">600 TL</span></div>
+<div class="menu-item"><span class="item-name">Tavuk kanat porsiyon</span><span class="item-price">425 TL</span></div>
+<div class="menu-item"><span class="item-name">Tavuk kanat kilo</span><span class="item-price">750 TL</span></div>
+<div class="menu-item"><span class="item-name">Tavuk þiþ</span><span class="item-price">250 TL</span></div>
+<div class="menu-item"><span class="item-name">Tavuk þiþ kilo</span><span class="item-price">600 TL</span></div>
+<div class="menu-item"><span class="item-name">Ayran</span><span class="item-price">100 TL</span></div>
+<div class="menu-item"><span class="item-name">Kola</span><span class="item-price">100 TL</span></div>
+<div class="menu-item"><span class="item-name">Fanta</span><span class="item-price">100 TL</span></div>
+
+</section>
+
+</div>
+
+<footer>
+<p>&copy; 2026 Dürümistan - Tüm Haklarý Saklýdýr.</p>
+</footer>
+
+<!-- Arka Plan Slayt Geçiþ Efekti (JavaScript) -->
+<script>
+let currentSlide = 0;
+const slides = document.querySelectorAll('.slide');
+const slideCount = slides.length;
+
+function nextSlide() {
+slides[currentSlide].classList.remove('active');
+currentSlide = (currentSlide + 1) % slideCount;
+slides[currentSlide].classList.add('active');
+}
+
+window.onload = function() {
+slides[currentSlide].classList.add('active');
+setInterval(nextSlide, 4000); // Her 4 saniyede bir arka plan deðiþir
+};
+</script>
+
+</body>
+</html>
+
+
